@@ -6,9 +6,9 @@ const auth = require('../middleware/auth');
 const mongoose = require('mongoose')
 
 
-productRouter.post('/add_product',auth, async (req, res) => {
+productRouter.post('/add_product', auth, async (req, res) => {
     try {
-    
+
 
         const userId = req.user.id;
         const { name, price, stock_quantity } = req.body;
@@ -131,11 +131,23 @@ productRouter.delete('/delete_product', auth, async (req, res) => {
 
         return res.json({ status: true, message: 'Product deleted successfully' });
     } catch (e) {
-     
+
         return res.status(500).json({ status: false, message: 'Something went wrong' });
     }
 });
 
+
+
+
+
+// Testing
+productRouter.get('/products_test', (req, res) => {
+    let products = [
+        { id: 1, name: 'Rice', price: 60, stock: 50 },
+        { id: 2, name: 'Oil', price: 150, stock: 20 },
+    ];
+    res.json({ status: true, data: products });
+});
 
 
 
