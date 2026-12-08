@@ -143,7 +143,7 @@ productRouter.delete('/delete_product', auth, async (req, res) => {
 // Testing
 productRouter.get('/products_test', (req, res) => {
     let products = [
-        { id: 1, name: 'Rice', price: 60, stock: 50 },
+        { id: 1, name: 'Rice sona puri', price: 60, stock: 50 },
         { id: 2, name: 'Oil', price: 150, stock: 20 },
     ];
     res.json({ status: true, data: products });
